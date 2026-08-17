@@ -1,0 +1,71 @@
+import http.server
+import socketserver
+import webbrowser
+
+# --- Cute Love Website Content ---
+page_content = """
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Just For You 💌</title>
+<style>
+body{
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 80px;
+}
+.heart{
+    font-size: 80px;
+    color: #ff4d6d;
+    animation: beat 1s infinite;
+}
+@keyframes beat{
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.box{
+    background: #ffffff;
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+h1{ color: #e63946; }
+p{
+    font-size: 18px;
+    color: #555555;
+    line-height: 1.7;
+}
+</style>
+</head>
+<body>
+    <div class="heart">❤️</div>
+    <div class="box">
+        <h1>Hello My Favorite Person 💖</h1>
+        <p>
+        Every day feels brighter knowing you are there.<br>
+        You are my happiest thought and my sweetest smile.<br><br>
+        Thank you for being exactly who you are —<br>
+        you mean the whole world to me. 🫂💕
+        </p>
+    </div>
+</body>
+</html>
+"""
+
+# Save the HTML file
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(page_content)
+
+# Start the server — NO emoji in console print to avoid error!
+PORT = 8000
+Handler = http.server.SimpleHTTPRequestHandler
+
+with socketserver.TCPServer(("", PORT), Handler) as httpd:
+    print(f"Your love website is running at: http://localhost:{PORT}")
+    webbrowser.open(f"http://localhost:{PORT}")
+    httpd.serve_forever()
